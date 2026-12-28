@@ -274,6 +274,11 @@ and city distance in another. In case of conflicts, there is no guarantee which 
 | goldGiftMultiplier                       | Float  | 1                             | [^T]  |
 | goldGiftTradeMultiplier                  | Float  | 0.8                           | [^U]  |
 | goldGiftDegradationMultiplier            | Float  | 1.0                           | [^V]  |
+| aiResearchGoalDepth                      | Int    | 0                             | [^AI] |
+| aiDecisionVariation                      | Float  | 0                             | [^AI] |
+| aiGrudgeWeight                           | Float  | 0                             | [^AI] |
+| aiOpportunismWeight                      | Float  | 0                             | [^AI] |
+| aiCarefulTactics                         | Bool   | false                         | [^AI] |
 
 Legend:
 
@@ -317,6 +322,12 @@ Legend:
 - [^U]: The multiplier of the gold value of a regular trade to be stored as gifts. Set to 0 to disable gold gifting in two-sided trades.
 - [^V]: Modifies how quickly the GaveUsGifts dimplomacy modifier runs out. A higher value makes it run out quicker. Normally the gifts reduced by ~2.5% per turn depending on the diplomatic relations with the default value.
 - [^W]: Number of air units that can be stationed in a city, not including carried/transported air units.
+- [^AI]: Optional AI behaviour that imitates human players. The defaults turn all of it off.
+    - aiResearchGoalDepth: Major civs choose research goals up to this many tech tree columns ahead by what they unlock, instead of picking randomly among the cheapest technologies.
+    - aiDecisionVariation: Gives each civ fixed-per-game tastes that sway its construction and research choices. 0.2 means by up to 20% in either direction. Maximum 0.9.
+    - aiGrudgeWeight: How much captured cities, betrayals and past war declarations motivate an AI to go to war - but only once it is at least as strong as the target.
+    - aiOpportunismWeight: How much visibly well-guarded border cities deter an AI considering war - and visibly unguarded ones attract it, if it is clearly stronger than the target.
+    - aiCarefulTactics: Units of major civs refuse attacks on units outside their own territory that would leave them nearly dead without a kill, if they would lose more health than the target.
 
 #### UnitUpgradeCost
 

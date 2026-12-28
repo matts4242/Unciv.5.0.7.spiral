@@ -1,0 +1,10 @@
+{
+  "isBaseRuleset": false,
+  "constants": {
+    "aiResearchGoalDepth": 4,
+    "aiDecisionVariation": 0.2,
+    "aiGrudgeWeight": 1.0,
+    "aiOpportunismWeight": 1.0,
+    "aiCarefulTactics": true
+  }
+}

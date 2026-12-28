@@ -104,6 +104,18 @@ class ModConstants {
     var workboatAutomationSearchMaxTiles = 37
     var minimumCityLocationTileValue = 53f
 
+    // Human-like AI: optional behaviour, see HumanlikeAutomation. The defaults turn all of it off.
+    // AI chooses research goals up to this many tech tree columns ahead by what they unlock, instead of randomly among the cheapest techs. 0 is off.
+    var aiResearchGoalDepth = 0
+    // How much each AI civ's fixed-per-game tastes sway its construction and research choices: 0.2 means up to +/-20%
+    var aiDecisionVariation = 0f
+    // How much past wrongs (captured cities, betrayal, surprise wars) motivate an AI to go to war once it's strong enough
+    var aiGrudgeWeight = 0f
+    // How much visibly unguarded (or well-guarded) border cities influence an AI's decision to go to war
+    var aiOpportunismWeight = 0f
+    // Major civ AI units refuse attacks that would leave them nearly dead without a kill, except when defending their own territory
+    var aiCarefulTactics = false
+
     // Civilization
     var minimumWarDuration = 10
     var baseTurnsUntilRevolt = 4

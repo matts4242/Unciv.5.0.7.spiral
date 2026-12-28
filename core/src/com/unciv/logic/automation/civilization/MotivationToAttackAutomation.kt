@@ -132,6 +132,10 @@ object MotivationToAttackAutomation {
                 modifiers.add(Pair("Allied City-state", -20 * personality.scaledFocus(PersonalityValue.Diplomacy))) // There had better be a DAMN good reason
         }
 
+        if (targetCiv.isMajorCiv)
+            modifiers.add(Pair("Old grudges", HumanlikeAutomation.getGrudgeMotivation(diplomacyManager, ourCombatStrength / theirCombatStrength)))
+        modifiers.add(Pair("Visible defenses", HumanlikeAutomation.getOpportunismMotivation(civInfo, targetCities, ourCombatStrength / theirCombatStrength)))
+
         modifiers += getWonderBasedMotivations(targetCiv)
 
         modifiers.add(Pair("War with allies", getAlliedWarMotivation(civInfo, targetCiv)))
