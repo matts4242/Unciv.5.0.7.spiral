@@ -2,6 +2,7 @@ package com.unciv.logic.automation.unit
 
 import com.unciv.view.AttackableTileView
 import com.unciv.view.ForeignCityView
+import com.unciv.view.ForeignMapUnitView
 import com.unciv.view.MapUnitView
 import com.unciv.view.hasMovement
 import com.unciv.models.ruleset.unique.UniqueType
@@ -157,6 +158,8 @@ object BattleHelper {
         val militaryUnit = tileToAttack.militaryUnit
         val civilianUnit = tileToAttack.civilianUnit
         if (militaryUnit != null) {
+            if (attacker.civ().isMajorCiv() && attacker.getTile().getRuleset().modOptions.constants.aiCarefulTactics
+                && isRecklessAttack(attacker, militaryUnit)) return 0
             attackValue = 200 - militaryUnit.unitHealth + // continuously prioritise lower-health units
                 attacker.asCombatant().calculateDamageToDefender(militaryUnit.asCombatant())
         } else if (civilianUnit != null) {
@@ -177,5 +180,17 @@ object BattleHelper {
         attackValue += (attackTile.getMovementLeftAfterMovingToAttackTile() * 5).toInt()
 
         return attackValue
+    }
+
+    /** Would this attack leave [attacker] nearly dead without a kill, while costing us more than it costs the [defender]? */
+    @Readonly
+    private fun isRecklessAttack(attacker: MapUnitView, defender: ForeignMapUnitView): Boolean {
+        if (attacker.hasUnique(UniqueType.SelfDestructs)) return false
+        if (defender.getTile().getOwner() == attacker.civ()) return false // Sacrifices are fine when defending our home
+        val damageToAttacker = attacker.asCombatant().calculateDamageToAttacker(defender.asCombatant())
+        val damageToDefender = attacker.asCombatant().calculateDamageToDefender(defender.asCombatant())
+        return damageToDefender < defender.unitHealth
+            && damageToAttacker > damageToDefender
+            && attacker.unitHealth - damageToAttacker < 25
     }
 }

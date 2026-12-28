@@ -282,6 +282,8 @@ object NextTurnAutomation {
             val chosenTech = mostExpensiveTechs.randomWeighted(rng) { it.getWeightForAiDecision(stateForConditionals) }
             civInfo.tech.getFreeTechnology(chosenTech.name)
         }
+        if (civInfo.tech.techsToResearch.isEmpty() && civInfo.isMajorCiv)
+            civInfo.tech.techsToResearch.addAll(HumanlikeAutomation.chooseResearchPath(civInfo).map { it.name })
         if (civInfo.tech.techsToResearch.isEmpty()) {
             val costs = getGroupedResearchableTechs()
             if (costs.isEmpty()) return

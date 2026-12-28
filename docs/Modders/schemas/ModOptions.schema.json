@@ -419,6 +419,36 @@
           "default": 37,
           "description": "Max tiles for workboat automation search."
         },
+        "aiResearchGoalDepth": {
+          "title": "AI Research Goal Depth",
+          "type": "integer",
+          "default": 0,
+          "description": "AI chooses research goals up to this many columns ahead. 0 turns this off."
+        },
+        "aiDecisionVariation": {
+          "title": "AI Decision Variation",
+          "type": "number",
+          "default": 0,
+          "description": "How much each AI's fixed-per-game tastes sway construction and research choices, 0 to 0.9."
+        },
+        "aiGrudgeWeight": {
+          "title": "AI Grudge Weight",
+          "type": "number",
+          "default": 0,
+          "description": "How much past wrongs motivate an AI to go to war once it is strong enough."
+        },
+        "aiOpportunismWeight": {
+          "title": "AI Opportunism Weight",
+          "type": "number",
+          "default": 0,
+          "description": "How much visibly unguarded or well-guarded cities influence AI war decisions."
+        },
+        "aiCarefulTactics": {
+          "title": "AI Careful Tactics",
+          "type": "boolean",
+          "default": false,
+          "description": "AI units refuse attacks that would ruin them for little gain, except when defending their own territory."
+        },
         "maxSpyRank": {
           "title": "Max Spy Rank",
           "type": "integer",

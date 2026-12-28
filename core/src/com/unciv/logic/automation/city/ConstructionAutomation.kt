@@ -5,6 +5,7 @@ import com.unciv.view.TileView
 import com.unciv.GUI
 import com.unciv.UncivGame
 import com.unciv.logic.automation.Automation
+import com.unciv.logic.automation.civilization.HumanlikeAutomation
 import com.unciv.logic.automation.civilization.NextTurnAutomation
 import com.unciv.logic.automation.unit.WorkerAutomation
 import com.unciv.logic.city.CityConstructions
@@ -94,7 +95,7 @@ class ConstructionAutomation(val cityConstructions: CityConstructions) {
 
     private fun addChoice(choices: ArrayList<ConstructionChoice>, choice: IConstruction, choiceModifier: Float) {
         val extraAiModifier = if (civInfo.isAI() && choice is INonPerpetualConstruction)
-            choice.getWeightForAiDecision(GameContext(civInfo, city))
+            choice.getWeightForAiDecision(GameContext(civInfo, city)) * HumanlikeAutomation.getTaste(civInfo, choice.name)
         else 1f
         choices.add(ConstructionChoice(choice, choiceModifier * extraAiModifier,
             cityConstructions.getRemainingWork(choice.name), cityConstructions.productionForConstruction(choice.name)))
